@@ -1,0 +1,6 @@
+{
+  "name": "FUN DRAMA",
+  "description": "Platform streaming drama China premium dengan katalog lengkap, pemutar video HLS/HD, sistem langganan VIP, pembayaran WhatsApp, dan panel admin.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

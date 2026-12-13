@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">FUN DRAMA</string>
+    <string name="tagline">Streaming Drama China Premium</string>
+    <string name="nav_home">Beranda</string>
+    <string name="nav_categories">Kategori</string>
+    <string name="nav_ranking">Peringkat</string>
+    <string name="nav_favorites">Favorit</string>
+    <string name="nav_profile">Profil</string>
+    <string name="cta_watch_now">TONTON SEKARANG</string>
+    <string name="cta_continue_watching">LANJUTKAN MENONTON</string>
+    <string name="cta_add_favorite">TAMBAHKAN KE FAVORIT</string>
+    <string name="cta_in_favorite">DI FAVORIT</string>
+    <string name="cta_contact_whatsapp">HUBUNGI ADMIN VIA WHATSAPP</string>
+    <string name="sign_in_google">Masuk dengan Google</string>
+    <string name="error_no_video_source">Sumber video resmi belum tersedia untuk episode ini.</string>
+    <string name="error_vip_required">Episode ini khusus pelanggan VIP aktif.</string>
+</resources>

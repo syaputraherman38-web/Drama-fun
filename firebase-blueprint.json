@@ -1,0 +1,247 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Profil pengguna FUN DRAMA dan status langganan VIP",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "vipTier": { "type": "string", "enum": ["FREE", "WEEKLY", "MONTHLY", "YEARLY"] },
+        "vipExpiresAt": { "type": "string", "format": "date-time" },
+        "accountStatus": { "type": "string", "enum": ["ACTIVE", "BLOCKED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "email", "vipTier", "accountStatus", "createdAt", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Daftar administrator terotorisasi (RBAC)",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["SUPER_ADMIN", "ADMIN"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    },
+    "Drama": {
+      "title": "Drama",
+      "description": "Metadata drama China di katalog FUN DRAMA",
+      "type": "object",
+      "properties": {
+        "titleId": { "type": "string" },
+        "originalTitle": { "type": "string" },
+        "posterKey": { "type": "string" },
+        "thumbnailKey": { "type": "string" },
+        "bannerKey": { "type": "string" },
+        "description": { "type": "string" },
+        "genres": { "type": "array" },
+        "categoryPrimary": { "type": "string" },
+        "country": { "type": "string" },
+        "releaseYear": { "type": "integer" },
+        "cast": { "type": "array" },
+        "director": { "type": "string" },
+        "totalEpisodes": { "type": "integer" },
+        "episodeDurationMinutes": { "type": "integer" },
+        "rating": { "type": "number" },
+        "viewCount": { "type": "integer" },
+        "favoriteCount": { "type": "integer" },
+        "airingStatus": { "type": "string", "enum": ["ONGOING", "COMPLETED"] },
+        "availableSubtitles": { "type": "array" },
+        "availableQualities": { "type": "array" },
+        "vipRequired": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "trending": { "type": "boolean" },
+        "demoContent": { "type": "boolean" },
+        "sortOrder": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["titleId", "originalTitle", "posterKey", "thumbnailKey", "bannerKey", "description", "genres", "categoryPrimary", "country", "releaseYear", "cast", "director", "totalEpisodes", "episodeDurationMinutes", "rating", "viewCount", "favoriteCount", "airingStatus", "availableSubtitles", "availableQualities", "vipRequired", "featured", "trending", "demoContent", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "Episode": {
+      "title": "Episode",
+      "description": "Metadata episode drama",
+      "type": "object",
+      "properties": {
+        "dramaId": { "type": "string" },
+        "episodeNumber": { "type": "integer" },
+        "title": { "type": "string" },
+        "thumbnailKey": { "type": "string" },
+        "durationSeconds": { "type": "integer" },
+        "vipOnly": { "type": "boolean" },
+        "freePreview": { "type": "boolean" },
+        "downloadAllowed": { "type": "boolean" },
+        "hasVideoSource": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["dramaId", "episodeNumber", "title", "thumbnailKey", "durationSeconds", "vipOnly", "freePreview", "downloadAllowed", "hasVideoSource", "createdAt", "updatedAt"]
+    },
+    "EpisodeStream": {
+      "title": "EpisodeStream",
+      "description": "Sumber streaming resmi episode yang diamankan di server",
+      "type": "object",
+      "properties": {
+        "episodeId": { "type": "string" },
+        "hlsUrl": { "type": "string" },
+        "dashUrl": { "type": "string" },
+        "mp4Url": { "type": "string" },
+        "subtitleIdUrl": { "type": "string" },
+        "subtitleEnUrl": { "type": "string" },
+        "qualities": { "type": "array" },
+        "providerName": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["episodeId", "qualities", "providerName", "updatedAt"]
+    },
+    "Favorite": {
+      "title": "Favorite",
+      "description": "Drama favorit pengguna",
+      "type": "object",
+      "properties": {
+        "dramaId": { "type": "string" },
+        "dramaTitle": { "type": "string" },
+        "posterKey": { "type": "string" },
+        "categoryPrimary": { "type": "string" },
+        "rating": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["dramaId", "dramaTitle", "posterKey", "categoryPrimary", "rating", "createdAt"]
+    },
+    "WatchHistory": {
+      "title": "WatchHistory",
+      "description": "Riwayat dan posisi terakhir menonton pengguna",
+      "type": "object",
+      "properties": {
+        "dramaId": { "type": "string" },
+        "dramaTitle": { "type": "string" },
+        "posterKey": { "type": "string" },
+        "episodeId": { "type": "string" },
+        "episodeNumber": { "type": "integer" },
+        "episodeTitle": { "type": "string" },
+        "positionMs": { "type": "integer" },
+        "durationMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["dramaId", "dramaTitle", "posterKey", "episodeId", "episodeNumber", "episodeTitle", "positionMs", "durationMs", "createdAt", "updatedAt"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Transaksi pembelian paket VIP melalui WhatsApp",
+      "type": "object",
+      "properties": {
+        "transactionCode": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "planId": { "type": "string", "enum": ["WEEKLY", "MONTHLY", "YEARLY"] },
+        "planName": { "type": "string" },
+        "amountIdr": { "type": "integer" },
+        "durationDays": { "type": "integer" },
+        "status": { "type": "string", "enum": ["MENUNGGU_PEMBAYARAN", "MENUNGGU_VERIFIKASI", "BERHASIL", "DITOLAK", "KEDALUWARSA"] },
+        "whatsappSent": { "type": "boolean" },
+        "proofNote": { "type": "string" },
+        "proofPreviewBase64": { "type": "string" },
+        "verifiedBy": { "type": "string" },
+        "verifiedAt": { "type": "string", "format": "date-time" },
+        "rejectionReason": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["transactionCode", "userId", "userName", "userEmail", "planId", "planName", "amountIdr", "durationDays", "status", "whatsappSent", "createdAt", "updatedAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "Notifikasi pengguna",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "type": { "type": "string" },
+        "targetDramaId": { "type": "string" },
+        "readFlag": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "body", "type", "readFlag", "createdAt"]
+    },
+    "AppSetting": {
+      "title": "AppSetting",
+      "description": "Konfigurasi aplikasi, API provider, dan keamanan admin",
+      "type": "object",
+      "properties": {
+        "settingKey": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["settingKey", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Catatan audit aktivitas admin",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string" },
+        "actorEmail": { "type": "string" },
+        "action": { "type": "string" },
+        "targetType": { "type": "string" },
+        "targetId": { "type": "string" },
+        "details": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorEmail", "action", "targetType", "targetId", "details", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Profil pengguna dan masa aktif VIP"
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Daftar admin terotorisasi"
+    },
+    "/dramas/{dramaId}": {
+      "schema": { "$ref": "#/entities/Drama" },
+      "description": "Katalog drama China FUN DRAMA"
+    },
+    "/dramas/{dramaId}/episodes/{episodeId}": {
+      "schema": { "$ref": "#/entities/Episode" },
+      "description": "Daftar episode drama"
+    },
+    "/dramas/{dramaId}/episodes/{episodeId}/streams/{streamId}": {
+      "schema": { "$ref": "#/entities/EpisodeStream" },
+      "description": "Sumber streaming resmi terproteksi VIP"
+    },
+    "/users/{userId}/favorites/{dramaId}": {
+      "schema": { "$ref": "#/entities/Favorite" },
+      "description": "Daftar drama favorit pengguna"
+    },
+    "/users/{userId}/watch_history/{dramaId}": {
+      "schema": { "$ref": "#/entities/WatchHistory" },
+      "description": "Riwayat dan progress tontonan pengguna"
+    },
+    "/users/{userId}/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "Notifikasi pengguna"
+    },
+    "/transactions/{txId}": {
+      "schema": { "$ref": "#/entities/Transaction" },
+      "description": "Transaksi langganan VIP via WhatsApp"
+    },
+    "/app_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/AppSetting" },
+      "description": "Pengaturan global, API provider, dan keamanan admin"
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Catatan audit tindakan admin"
+    }
+  }
+}
